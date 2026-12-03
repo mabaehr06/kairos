@@ -41,8 +41,6 @@ function love.load()
 
     game.load()
     math.randomseed(os.time())
-    cfg.graphics.width = love.graphics.getWidth()
-    cfg.graphics.height = love.graphics.getHeight()
     items.loadImages()
     rocket.loadImages()
     map.create()

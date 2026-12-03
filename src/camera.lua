@@ -1,4 +1,3 @@
-local cfg = require "src.config"
 local player = require "src.player"
 local map = require "src.map"
 local utils = require "src.utils"
@@ -20,8 +19,8 @@ end
 
 function camera.update(dt)
 
-    -- better reading comprehension
-    local cgw, cgh = cfg.graphics.width, cfg.graphics.height
+    -- dynamic reading to get the size of the window
+    local cgw, cgh = love.graphics.getDimensions()
 
     -- meaning of this : (see usage of clamp function in src.utils)
     -- at each time, either one of this 3 values is selected, depending on the position of the player

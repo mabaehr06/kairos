@@ -13,7 +13,4 @@ function love.conf(t)
     t.window.vsync = true
 
     t.window.display = cfg.graphics.display
-
-    cfg.graphics.width = 0
-    cfg.graphics.height = 0
 end
