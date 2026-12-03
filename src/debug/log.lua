@@ -1,5 +1,3 @@
-local cfg = require "src.config"
-
 local log = {}
 log.entries = {}
 
@@ -21,7 +19,7 @@ function log.draw()
         text = text .. '\n' .. log.entries[i]
     end
     love.graphics.setColor(1, 1, 1)
-    love.graphics.print(text, cfg.graphics.width - 500, 50)
+    love.graphics.print(text, love.graphics.getWidth() - 500, 50)
 end
 
 return log

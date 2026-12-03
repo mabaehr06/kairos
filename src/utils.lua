@@ -39,6 +39,12 @@ function utils.printCentered(text, x, y, width)
     love.graphics.print(text, utils.round(x + (width - font:getWidth(text)) / 2), utils.round(y))
 end
 
+-- this function draw a text ending at the given x, instead of starting at it, on whole pixels
+function utils.printRight(text, right, y)
+    local font = love.graphics.getFont()
+    love.graphics.print(text, utils.round(right - font:getWidth(text)), utils.round(y))
+end
+
 -- help to format the time (from seconds to X min Y s)
 function utils.formatTime(seconds)
     local min = math.floor(seconds / 60)

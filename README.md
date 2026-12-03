@@ -90,8 +90,7 @@ docs/                 documentation du projet
 ## Configuration
 
 `src/config.lua` regroupe les réglages des systèmes : vitesse du joueur, réserve d'oxygène, taille de la carte, durée du cycle, rendement des panneaux, champ de vision de départ. `src/items.lua` tient la définition de tout ce que le jeu contient et son coût : densité des ressources, recettes des objets, étapes de réparation de la fusée et niveaux du radar. Aucune de ces valeurs n'est codée en dur ailleurs, ces deux fichiers sont les seuls à toucher pour équilibrer le jeu.
-le jeu peut gérer n'importe quelle résolution.
-Le plein écran et l'écran utilisé se règlent dans la section `graphics` de `src/config.lua`.
+Le plein écran et l'écran utilisé se règlent dans la section `graphics` de `src/config.lua`, et le jeu s'adapte à n'importe quelle résolution.
 
 La section `settings` de `src/config.lua` est à part : elle liste ce que le joueur peut changer depuis l'écran de paramètres, et la valeur de départ de chaque réglage. Une clé absente de cette section est une clé que le jeu ignore, en lecture comme en écriture.
 

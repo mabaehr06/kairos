@@ -73,8 +73,34 @@ function rocket.isPlayerAround()
     return false
 end
 
+-- function that return the step of the repair the player is working on, nil once the rocket is
+-- fully repaired: there is no step left after the last one
+function rocket.getCurrentStep()
+    return items.rocket[rocket.currentStep]
+end
+
+-- function that return what the current step ask for: one entry per ressource, with what the player
+-- holds and what the step cost. sorted by id, so the hud and the inventory, which both show it,
+-- always read in the same order. nil once the rocket is repaired
+function rocket.getStepCost()
+    local step = rocket.getCurrentStep()
+    if step == nil then return nil end
+
+    local cost = {}
+    for ressourceId, quantity in pairs(step.cost) do
+        table.insert(cost, {
+            id        = ressourceId,
+            inventory = player.inventory[ressourceId],
+            cost      = quantity
+        })
+    end
+
+    table.sort(cost, function(a, b) return a.id < b.id end)
+    return cost
+end
+
 function rocket.deposit()
-    local step      = items.rocket[rocket.currentStep]
+    local step      = rocket.getCurrentStep()
 
     -- finding if the player have enough quantity of each required item before processing to the upgrade
     -- case: the player doesn't have enough ressources to buy the step
