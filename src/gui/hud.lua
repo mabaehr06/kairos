@@ -3,6 +3,7 @@ local cfg    = require "src.config"
 local cycle  = require "src.cycle"
 local power  = require "src.power"
 local radar  = require "src.radar"
+local rocket = require "src.rocket"
 local lang   = require "src.lang"
 local fonts  = require "src.fonts"
 local utils  = require "src.utils"
@@ -13,6 +14,8 @@ local hud = {}
 -- the earth, the same blue a button wear when it is active
 local colors = {
     text            = {1, 1, 1},
+    textDone        = {0.66, 0.67, 0.71}, -- a ressource of the objective already gathered
+
     barBackground   = {0.15, 0.15, 0.15},
     oxygenDanger    = {1, 0, 0},
     oxygenAttention = {221 / 255, 215 / 255, 9 / 255},
@@ -23,7 +26,7 @@ local colors = {
 -- the whole interface is placed in fraction of the window, so it follow any resolution
 local layout = {
     margin    = 0.05,  -- the distance from the left and the bottom edges, taken on the height
-    timeY     = 0.012, -- the time stays against the top edge, the event log stack right under it
+    topY      = 0.012, -- the objective and the time hold the top edge, the log stack under them
     barWidth  = 0.11,  -- the oxygen bar, on the width
     barHeight = 0.028, -- the oxygen bar, on the height
     lineGap   = 0.046, -- the vertical distance between two lines of the left column
@@ -75,14 +78,37 @@ function hud.drawRadar(x, y)
     love.graphics.print(lang.t("hud.radar", radar.level, radar.visibility), x, y)
 end
 
+-- function that draw the step of the repair the player is working on, and where he stand on each
+-- ressource it ask for. a ressource already gathered is dimmed: what is left to find stays white
+function hud.drawObjective(x, y, lineHeight)
+    local step = rocket.getCurrentStep()
+
+    -- there is no step left to show once the rocket is repaired
+    if step == nil then return end
+
+    love.graphics.setColor(colors.text)
+    love.graphics.print(lang.t("objective.title", lang.t("rocket." .. step.id)), x, y)
+
+    local cost = rocket.getStepCost()
+    for i = 1, #cost do
+        local line = cost[i]
+        love.graphics.setColor(line.inventory >= line.cost and colors.textDone or colors.text)
+        love.graphics.print(lang.t("objective.cost", lang.t("item." .. line.id), line.inventory, line.cost),
+            x, y + i * lineHeight)
+    end
+end
+
 function hud.draw()
     local screenWidth, screenHeight = love.graphics.getDimensions()
     local margin = utils.round(screenHeight * layout.margin)
+    local topY   = utils.round(screenHeight * layout.topY)
 
     -- the interface carry its own font, it does not rely on the one the frame starts with
     love.graphics.setFont(fonts.hud)
 
-    hud.drawTime(screenWidth - margin, screenHeight * layout.timeY)
+    -- the two top corners: the objective on the left, the day and the hour on the right
+    hud.drawObjective(margin, topY, fonts.hud:getHeight())
+    hud.drawTime(screenWidth - margin, topY)
 
     -- the left column is a stack read from the bottom of the window up: oxygen, power, then radar
     local barWidth  = utils.round(screenWidth * layout.barWidth)

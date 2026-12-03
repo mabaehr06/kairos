@@ -134,33 +134,21 @@ function inventory.drawRessources(x, y)
     return yActual + lineHeight * 2
 end
 
-function inventory.returnCostMissing(step)
-    local cost = items.rocket[step].cost
-    local costMissing = {}
-
-    for r, q in pairs(cost) do
-        local pQ = player.inventory[r]
-        costMissing[r] = {inventory = pQ, cost = q}
-    end
-
-    return costMissing
-end
-
 function inventory.drawObjective(x, y)
+    local step = rocket.getCurrentStep()
+
     love.graphics.setFont(fonts.button)
     love.graphics.setColor(colors.title)
-    love.graphics.print(lang.t("inventory.objective", lang.t("rocket." .. items.rocket[rocket.currentStep].id)), x, y)
+    love.graphics.print(lang.t("objective.title", lang.t("rocket." .. step.id)), x, y)
 
     love.graphics.setFont(fonts.hud)
     love.graphics.setColor(colors.text)
 
-    local missingCost = inventory.returnCostMissing(rocket.currentStep)
-
-    local count = 0
-    for ressource, cost in pairs(missingCost) do
-        local text = lang.t("inventory.objectiveCost", lang.t("item." .. ressource), cost.inventory, cost.cost)
-        love.graphics.print(text, x, y + 40 + count * 30)
-        count = count + 1
+    local cost = rocket.getStepCost()
+    for i = 1, #cost do
+        local line = cost[i]
+        love.graphics.print(lang.t("objective.cost", lang.t("item." .. line.id), line.inventory, line.cost),
+            x, y + 40 + (i - 1) * 30)
     end
 end
 
